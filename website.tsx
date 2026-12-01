@@ -50,6 +50,10 @@ export default function Website({
     null,
   );
   const [copyState, setCopyState] = useState("");
+  const [supportSort, setSupportSort] = useState<"amount" | "date">("amount");
+  const sortedSupportRecords = supportSort === "date"
+    ? [...supportRecords].sort((a, b) => b.date.localeCompare(a.date) || b.amountCents - a.amountCents)
+    : supportRecords;
   const dialog = useRef<HTMLDialogElement>(null);
 
   useEffect(() => {
@@ -559,9 +563,15 @@ export default function Website({
                 <a href="#contact" className="button primary">支持我</a>
               </div>
               <div>
-                <h3>支持记录</h3>
+                <div className="support-records-header">
+                  <h3>支持记录</h3>
+                  <div className="support-sort" role="group" aria-label="支持记录排序">
+                    <button type="button" aria-pressed={supportSort === "amount"} onClick={() => setSupportSort("amount")}>金额排序</button>
+                    <button type="button" aria-pressed={supportSort === "date"} onClick={() => setSupportSort("date")}>时间排序</button>
+                  </div>
+                </div>
                 <ul className="support-records">
-                  {supportRecords.map(({ id, name, amountCents, date }) => {
+                  {sortedSupportRecords.map(({ id, name, amountCents, date }) => {
                     const [year, month, day] = date.split("-").map(Number);
                     return (
                       <li key={id}>

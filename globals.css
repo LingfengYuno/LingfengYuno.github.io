@@ -890,12 +890,37 @@ textarea::placeholder {
   border-radius: 16px;
   background: var(--soft);
 }
-.about-support h2,
-.about-support h3 {
+.about-support h2 {
   margin: 0 0 12px;
 }
 .about-support p {
   margin: 0 0 20px;
+}
+.support-records-header,
+.support-sort {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.support-records-header {
+  justify-content: space-between;
+  margin-bottom: 8px;
+}
+.support-records-header h3 {
+  margin: 0;
+}
+.support-sort button {
+  min-height: 40px;
+  padding: 4px 10px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  font-size: 0.875rem;
+}
+.support-sort button[aria-pressed="true"] {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: white;
 }
 .support-records {
   list-style: none;
