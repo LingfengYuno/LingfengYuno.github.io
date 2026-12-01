@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import CharacterProfile from "./character-profile";
 import Guestbook from "./guestbook";
-import { articlePath, posts, profile, type Post } from "./site";
+import { articlePath, posts, profile, supportRecords, type Post } from "./site";
 import { gameScreens, characterImages, artworkImages } from "./gallery";
 
 type View = "home" | "works" | "about" | "read" | "character" | "guestbook";
@@ -513,7 +513,7 @@ export default function Website({
                 </a>
               </div>
             </section>
-            <section id="contact" className="about-details">
+            <section className="about-details">
               <div>
                 <h2>创作经历</h2>
                 {profile.experience ? (
@@ -525,7 +525,7 @@ export default function Website({
                   </div>
                 )}
               </div>
-              <div>
+              <div id="contact">
                 <h2>保持联系</h2>
                 <div className="contact-row">
                   <span>QQ群</span>
@@ -550,6 +550,28 @@ export default function Website({
                 <p role="status" className="copy-status">
                   {copyState}
                 </p>
+              </div>
+            </section>
+            <section className="about-support" aria-labelledby="about-support-title">
+              <div>
+                <h2 id="about-support-title">支持我</h2>
+                <p>感谢每一份对我和作品的支持。</p>
+                <a href="#contact" className="button primary">支持我</a>
+              </div>
+              <div>
+                <h3>支持记录</h3>
+                <ul className="support-records">
+                  {supportRecords.map(({ id, name, amountCents, date }) => {
+                    const [year, month, day] = date.split("-").map(Number);
+                    return (
+                      <li key={id}>
+                        <span>{name}</span>
+                        <strong>{(amountCents / 100).toLocaleString("zh-CN")} 元</strong>
+                        <time dateTime={date}>{year}年{month}月{day}日</time>
+                      </li>
+                    );
+                  })}
+                </ul>
               </div>
             </section>
           </>

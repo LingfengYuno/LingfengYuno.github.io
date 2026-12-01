@@ -877,6 +877,57 @@ textarea::placeholder {
   font-size: 24px;
   margin-bottom: 24px;
 }
+#contact {
+  scroll-margin-top: 120px;
+}
+.about-support {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(24px, 6vw, 80px);
+  margin-top: 48px;
+  padding: clamp(20px, 4vw, 40px);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--soft);
+}
+.about-support h2,
+.about-support h3 {
+  margin: 0 0 12px;
+}
+.about-support p {
+  margin: 0 0 20px;
+}
+.support-records {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.support-records li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  align-items: baseline;
+  gap: 4px 16px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--line);
+  overflow-wrap: anywhere;
+}
+.support-records time {
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+@media (max-width: 680px) {
+  .about-support {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 440px) {
+  .support-records li {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+  .support-records time {
+    grid-column: 1 / -1;
+  }
+}
 .empty-line {
   display: flex;
   gap: 16px;

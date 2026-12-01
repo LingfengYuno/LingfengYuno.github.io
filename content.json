@@ -1,4 +1,8 @@
 {
+  "supportRecords": [
+    { "id": "f2503c48-9af3-4e21-a6b5-33f21a7121e1", "name": "玖玖玖月", "amountCents": 5000, "date": "2026-12-01" },
+    { "id": "020562a9-4436-48ce-9967-119d6ca9f24b", "name": "理得尽", "amountCents": 1500, "date": "2026-12-01" }
+  ],
   "posts": [
     {
       "id": "58a10282-df60-47c6-9495-40b9e1562339",

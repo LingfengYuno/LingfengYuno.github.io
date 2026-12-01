@@ -11,6 +11,7 @@ export type Post = {
 
 export const posts = content.posts as Post[];
 export const profile = content.profile;
+export const supportRecords = content.supportRecords;
 
 export function articlePath(id: string) {
   return `/read/${id}/`;
