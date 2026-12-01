@@ -11,7 +11,9 @@ export type Post = {
 
 export const posts = content.posts as Post[];
 export const profile = content.profile;
-export const supportRecords = content.supportRecords;
+export const supportRecords = [...content.supportRecords].sort(
+  (a, b) => b.amountCents - a.amountCents || b.date.localeCompare(a.date),
+);
 
 export function articlePath(id: string) {
   return `/read/${id}/`;
