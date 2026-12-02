@@ -58,7 +58,9 @@ export default function LetterQuiz() {
   }
 
   return <section className="letter-quiz">
-    <button className="button" aria-expanded={open} aria-controls="letter-panel" onClick={() => setOpen(!open)}>我是徐欣怡</button>
+    <button className="button letter-toggle" aria-expanded={open} aria-controls="letter-panel" onClick={() => setOpen(!open)}>
+      我是徐欣怡 <span aria-hidden="true">{open ? "−" : "+"}</span>
+    </button>
     <div id="letter-panel" hidden={!open}>
       {letter ? <article className="personal-letter"><h2 ref={heading} tabIndex={-1}>给徐欣怡的信</h2>{letter.split("\n").map((p,i) => <p key={i}>{p}</p>)}</article> :
         <form onSubmit={submit}>
@@ -66,7 +68,8 @@ export default function LetterQuiz() {
           {questions.map(([question, ...options], i) => <fieldset key={question}>
             <legend>{i+1}. {question}</legend>
             <div className="letter-options">{options.map((option,j) => <label key={option}>
-              <input type="radio" required name={"q"+i} value={"ABCD"[j]} /> {"ABCD"[j]}. {option}
+              <input type="radio" required name={"q"+i} value={"ABCD"[j]} />
+              <span>{"ABCD"[j]}. {option}</span>
             </label>)}</div>
           </fieldset>)}
           <button className="button primary" disabled={busy || until > now}>{busy ? "提交中…" : until > now ? Math.ceil((until-now)/1000)+" 秒后可提交" : "提交答案"}</button>

@@ -2492,11 +2492,30 @@ textarea::placeholder {
 }
 
 .letter-quiz { margin: 1.5rem auto 2.5rem; }
+.letter-toggle {
+  min-height: 52px;
+  padding: .75rem 1.5rem;
+  background: #315027;
+  color: white;
+  font-size: 1.125rem;
+  font-weight: 700;
+}
+.letter-toggle:hover { background: #243e1d; }
+.letter-toggle span { color: var(--accent); font-size: 1.4em; line-height: 1; }
+.letter-toggle:focus-visible { outline: 3px solid #477136; outline-offset: 3px; }
 .letter-quiz form, .personal-letter { max-width: 44rem; margin-top: 1.5rem; }
 .letter-quiz fieldset { min-width: 0; margin: 1.25rem 0; padding: 0; border: 0; }
 .letter-quiz legend { font-weight: 600; margin-bottom: .5rem; }
-.letter-options { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,9rem),1fr)); gap: .5rem; }
+.letter-options { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,10rem),1fr)); gap: .5rem; }
 .letter-options label { display: flex; align-items: center; gap: .4rem; min-height: 44px; padding: .5rem; border: 1px solid currentColor; border-radius: .5rem; cursor: pointer; }
-.letter-options label:has(:checked) { outline: 2px solid currentColor; outline-offset: -2px; }
+.letter-options input[type="radio"] {
+  flex: 0 0 1rem;
+  width: 1rem;
+  height: 1rem;
+  margin: 0;
+  padding: 0;
+  accent-color: #315027;
+}
+.letter-options label:has(:checked) { background: #eff6e9; outline: 2px solid #315027; outline-offset: -2px; }
 .letter-quiz button:disabled { opacity: .65; cursor: wait; }
 .personal-letter p { line-height: 1.9; margin: 1em 0; }
