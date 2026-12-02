@@ -9,6 +9,19 @@ const questions = [
   ["你高一最弱势的学科是？", "语文", "数学", "英语", "物理"],
 ];
 
+function postAnswers(answers: string): Promise<XMLHttpRequest> {
+  return new Promise((resolve, reject) => {
+    const request = new XMLHttpRequest();
+    request.open("POST", "https://lingfeng-yuno-guestbook.snowy-ray-5146.chatgpt.site/letter");
+    request.setRequestHeader("Content-Type", "application/json");
+    request.timeout = 30000;
+    request.onload = () => resolve(request);
+    request.ontimeout = () => reject(new Error("提交超时，暂时无法确认结果。请稍后再试。"));
+    request.onerror = () => reject(new Error("无法连接答题服务，请检查网络或切换网络后再试。"));
+    request.send(JSON.stringify({ answers }));
+  });
+}
+
 export default function LetterQuiz() {
   const [open, setOpen] = useState(false);
   const [busy, setBusy] = useState(false);
@@ -32,25 +45,28 @@ export default function LetterQuiz() {
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     if (locked.current || Date.now() < until) return;
-    const data = new FormData(event.currentTarget);
-    const answers = questions.map((_, i) => data.get("q" + i)).join("");
+    const answers = Array.from(event.currentTarget.querySelectorAll<HTMLInputElement>("input:checked"), input => input.value).join("");
     locked.current = true;
     setBusy(true);
+    setMessage("");
     try {
-      const response = await fetch("https://lingfeng-yuno-guestbook.snowy-ray-5146.chatgpt.site/letter", {
-        method: "POST", headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ answers }), signal: AbortSignal.timeout(15000),
-      });
-      const result = await response.json();
-      if (response.ok && result.letter) { setLetter(result.letter); return; }
-      if ((!response.ok && response.status !== 429) || typeof result.shortLeft !== "number") throw Error();
+      const response = await postAnswers(answers);
+      const ok = response.status >= 200 && response.status < 300;
+      if (!ok && response.status !== 429) {
+        setMessage("答题服务暂时无法处理提交（HTTP " + response.status + "），请稍后再试。");
+        return;
+      }
+      const result = JSON.parse(response.responseText);
+      if (ok && typeof result?.letter === "string" && result.letter) { setLetter(result.letter); return; }
+      if (typeof result?.shortLeft !== "number" || typeof result.hourLeft !== "number") throw new SyntaxError();
       const reason = response.status === 429 ? "已达到提交上限。" : "答案有误。";
       setMessage(reason + "最近5分钟剩余 " + result.shortLeft + " 次，最近1小时剩余 " + result.hourLeft + " 次。");
       const time = Date.now();
       setNow(time);
       setUntil(result.retryAfter ? time + result.retryAfter * 1000 : 0);
-    } catch {
-      setMessage("未能取得提交结果，请稍后重试。");
+    } catch (error) {
+      setMessage(error instanceof SyntaxError ? "答题服务返回了无法识别的结果，请稍后再试。" :
+        error instanceof Error ? error.message : "提交失败，请稍后再试。");
     } finally {
       locked.current = false;
       setBusy(false);
