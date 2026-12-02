@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import CharacterProfile from "./character-profile";
 import Guestbook from "./guestbook";
+import LetterQuiz from "./letter-quiz";
 import { articlePath, posts, profile, supportRecords, type Post } from "./site";
 import { gameScreens, characterImages, artworkImages } from "./gallery";
 
@@ -517,6 +518,7 @@ export default function Website({
                 </a>
               </div>
             </section>
+            <LetterQuiz />
             <section className="about-details">
               <div>
                 <h2>创作经历</h2>
